@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#090d1a">
+  <title>Starfall Squad — Co-op Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app starfall-app">
+    <header class="topbar">
+      <div class="brand">
+        <a class="brand-mark brand-link" href="index.html" aria-label="Back to game library">AN</a>
+        <div><h1>Starfall Squad</h1><p id="connectionStatus">Co-op roguelite arena</p></div>
+      </div>
+      <div class="toolbar">
+        <a class="btn" href="index.html">Game Library</a>
+        <button class="btn" id="pauseButton" type="button">Pause</button>
+      </div>
+    </header>
+    <section class="starfall-hud" aria-label="Squad status">
+      <div><strong id="stageLabel">DUSK GARDEN</strong><span id="waveLabel">ROOM 1</span></div>
+      <div><strong id="teamLevel">SQUAD LV 1</strong><span id="enemyCount">0 HOSTILES</span></div>
+      <div><strong id="teamRoster">1 / 6 PLAYERS</strong><span id="teamRevives">4 REVIVES</span></div>
+    </section>
+    <main class="starfall-stage">
+      <canvas id="gameCanvas" width="1000" height="650" aria-label="Starfall Squad game arena"></canvas>
+      <section class="screen" id="lobby">
+        <div class="home starfall-lobby">
+          <h2>STARFALL SQUAD</h2>
+          <p class="home-sub">Clear rooms, gather upgrades, and survive the guardian. Stand still to auto-fire; keep moving to dodge.</p>
+          <div class="mode-grid">
+            <button class="mode-card selected" data-mode="solo" type="button"><strong>Solo Practice</strong><span>Learn the rooms before you squad up.</span></button>
+            <button class="mode-card" data-mode="online" type="button"><strong>Online Squad</strong><span>Create a room or join a friend. Up to 6 players total.</span></button>
+          </div>
+          <div class="room-panel" id="roomPanel">
+            <button class="btn primary" id="createRoom" type="button">Create Squad</button>
+            <input id="roomCodeInput" maxlength="6" placeholder="ROOM CODE" aria-label="Room code">
+            <button class="btn" id="joinRoom" type="button">Join Squad</button>
+          </div>
+          <p id="roomStatus" class="room-code" aria-live="polite"></p>
+          <div id="roster" class="starfall-roster">PILOT 1 · READY</div>
+          <button class="btn primary" id="startButton" type="button">Launch Run</button>
+          <p class="starfall-help">WASD / Arrows to move · Space to dash · Auto-fire when you stop · Click upgrades on level-up</p>
+        </div>
+      </section>
+      <section class="screen hidden" id="upgradeScreen">
+        <div class="home upgrade-modal">
+          <h2>CHOOSE A SQUAD UPGRADE</h2>
+          <p id="upgradeFor" class="home-sub">Pilot leveled up</p>
+          <div id="upgradeChoices" class="upgrade-choices"></div>
+        </div>
+      </section>
+      <section class="screen hidden" id="pauseScreen">
+        <div class="pause-modal">
+          <h2 id="pauseTitle">Paused</h2><p id="pauseText">Take a breather.</p>
+          <button class="btn primary" id="resumeButton" type="button">Resume</button>
+          <a class="btn" href="index.html">Quit to Library</a>
+        </div>
+      </section>
+    </main>
+    <div class="starfall-touch" aria-label="Touch movement controls">
+      <div class="starfall-dpad">
+        <button data-move="up">▲</button>
+        <div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div>
+      </div>
+      <button class="starfall-dash" data-dash type="button">DASH</button>
+    </div>
+    <section class="starfall-legend">
+      <span>STAND STILL TO ATTACK</span><span>COLLECT XP SHARDS</span><span>SQUAD ROOMS HOLD 6</span>
+    </section>
+  </div>
+  <script src="starfall.js"></script>
+</body>
+</html>

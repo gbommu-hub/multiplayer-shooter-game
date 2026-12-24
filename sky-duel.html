@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sky Duel — Platformer Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><a class="brand-mark brand-link" href="index.html" aria-label="Back to game library">AN</a><div><h1>Sky Duel</h1><p id="networkStatus">Local Arena</p></div></div>
+      <div class="toolbar">
+        <a class="btn" href="index.html">Game Library</a>
+        <select id="mapSelect" class="hide-mobile" aria-label="Arena map">
+          <option value="skyline">Skyline</option><option value="foundry">Foundry</option><option value="outpost">Outpost</option>
+        </select>
+        <button id="btnPause" class="btn" type="button">Pause</button>
+        <button id="btnMute" class="btn" type="button">SFX: On</button>
+      </div>
+    </header>
+    <section class="hud" aria-label="Match score and health">
+      <div class="player-hud"><div class="player-meta"><span id="p1Name" class="cyan">P1 · CYAN</span><span id="p1Tag" class="tag">Blaster</span></div><div class="hp cyan"><div id="p1Hp"></div></div></div>
+      <div class="score"><span id="p1Score" class="cyan">0</span><small>FIRST TO 5</small><span id="p2Score" class="coral">0</span></div>
+      <div class="player-hud right"><div class="player-meta"><span id="p2Name" class="coral">BOT · CORAL</span><span id="p2Tag" class="tag">Blaster</span></div><div class="hp coral"><div id="p2Hp"></div></div></div>
+    </section>
+    <main class="game-card" id="stage">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Sky Duel game arena"></canvas>
+      <div id="homeScreen" class="screen">
+        <div class="home">
+          <h2>SKY DUEL</h2><p class="home-sub">Leap, blast, and outplay your rival.</p>
+          <div class="mode-grid">
+            <button class="mode-card selected" data-mode="bot" type="button"><strong>Single Player</strong><span>Battle a configurable arena bot.</span></button>
+            <button class="mode-card" data-mode="local" type="button"><strong>Local Versus</strong><span>Two players share one keyboard.</span></button>
+            <button class="mode-card" data-mode="online" type="button"><strong>Online Room</strong><span>Create or join a peer-to-peer room.</span></button>
+          </div>
+          <div class="settings-row" id="botSettings">
+            <label>Difficulty<select id="difficultySelect"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
+            <label>Arena<select id="homeMapSelect"><option value="skyline" selected>Skyline</option><option value="foundry">Foundry</option><option value="outpost">Outpost</option></select></label>
+            <label>Score<select id="winSelect"><option value="3">3</option><option value="5" selected>5</option><option value="7">7</option></select></label>
+          </div>
+          <div class="room-panel" id="roomPanel"><button id="createRoom" class="btn primary" type="button">Create Room</button><input id="roomCodeInput" maxlength="6" placeholder="ROOM" aria-label="Room code"><button id="joinRoom" class="btn" type="button">Join Room</button></div>
+          <div style="margin-top:14px"><span id="roomCodeLabel" class="room-code"></span></div>
+          <button id="startMatch" class="btn primary" type="button" style="margin-top:14px">Start Match</button>
+        </div>
+      </div>
+      <div id="pauseScreen" class="screen hidden"><div class="pause-modal"><h2 id="pauseTitle">Paused</h2><p id="pauseText">The arena is frozen.</p><button id="resumeMatch" class="btn primary" type="button">Resume</button><button id="pauseHome" class="btn" type="button">Quit to Home</button></div></div>
+    </main>
+    <div class="touch-controls" aria-label="Touch controls"><div class="touch-group"><button class="touch-btn" data-key="KeyA" type="button">◀</button><button class="touch-btn" data-key="KeyD" type="button">▶</button></div><div class="touch-group"><button class="touch-btn" data-key="KeyW" type="button">▲</button><button class="touch-btn fire" data-key="KeyF" type="button">FIRE</button><button class="touch-btn" data-key="ShiftLeft" type="button">DASH</button></div></div>
+    <section class="controls-strip"><div class="control-card"><strong class="cyan">Player 1</strong><div><kbd>A</kbd><kbd>D</kbd> Move <kbd>W</kbd> Jump <kbd>F</kbd> Fire <kbd>Shift</kbd> Dash</div></div><div class="control-card"><strong class="coral">Player 2</strong><div><kbd>←</kbd><kbd>→</kbd> Move <kbd>↑</kbd> Jump <kbd>/</kbd> Fire <kbd>Shift</kbd> Dash</div></div><div class="control-card"><strong style="color:var(--yellow)">Power-ups</strong><div>Damage · Speed · Multi-shot · Weapons · Medkit</div></div></section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

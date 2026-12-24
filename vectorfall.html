@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#090d1a">
+  <title>Vectorfall — Co-op Physics Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <a class="brand-mark brand-link" href="index.html" aria-label="Back to game library">AN</a>
+        <div><h1>Vectorfall</h1><p id="networkStatus">Co-op physics arena</p></div>
+      </div>
+      <div class="vector-top-actions">
+        <a class="btn" href="index.html">Game Library</a>
+        <button class="btn" id="pauseButton" type="button">Pause</button>
+      </div>
+    </header>
+
+    <section class="vector-hud" aria-label="Co-op game status">
+      <div class="vector-stat pilot-stat"><strong>PILOT 1 <span id="p1HpText">100 HP</span></strong><div class="vector-hp"><div id="p1Health" style="width:100%"></div></div><span id="p1Loadout">Pulse · 90 / 180</span></div>
+      <div class="vector-stat"><strong id="levelName">CINDERWORKS</strong><span id="waveName">WAVE 1</span><span><b id="teamLives">3</b> shared revives · <b id="teamKOs">0</b> elims</span></div>
+      <div class="vector-stat pilot-stat"><strong>PILOT 2 <span id="p2HpText">100 HP</span></strong><div class="vector-hp p2"><div id="p2Health" style="width:100%"></div></div><span id="p2Loadout">Pulse · 90 / 180</span></div>
+    </section>
+
+    <main class="vector-stage" id="stage">
+      <canvas id="gameCanvas" width="1000" height="562" aria-label="Vectorfall co-op arena"></canvas>
+      <section class="screen" id="lobby">
+        <div class="home vector-lobby">
+          <h2>VECTORFALL</h2>
+          <p class="home-sub">A two-player physics arena. Stick together, share revives, and adapt your loadout.</p>
+          <div class="mode-grid">
+            <button class="mode-card selected" data-play="local" type="button"><strong>Local Co-op</strong><span>Two players share one keyboard.</span></button>
+            <button class="mode-card" data-play="online" type="button"><strong>Online Co-op</strong><span>Create a room or enter your friend's code.</span></button>
+          </div>
+          <div class="room-panel" id="roomPanel">
+            <button class="btn primary" id="createRoom" type="button">Create Room</button>
+            <input id="roomCodeInput" maxlength="6" placeholder="ROOM CODE" aria-label="Room code">
+            <button class="btn" id="joinRoom" type="button">Join Room</button>
+          </div>
+          <p class="room-code" id="roomStatus" aria-live="polite"></p>
+          <div class="vector-upgrades">
+            <span>Recoil surfing</span><span>Gravity wells</span><span>Weapon drops</span><span>Boss encounters</span>
+          </div>
+          <button class="btn primary" id="startButton" type="button" style="margin-top:16px">Start Co-op</button>
+        </div>
+      </section>
+      <section class="screen hidden" id="pauseScreen">
+        <div class="pause-modal">
+          <h2 id="pauseTitle">Paused</h2><p id="pauseMessage">Take a breather.</p>
+          <button class="btn primary" id="resumeButton" type="button">Resume</button>
+          <a class="btn" href="index.html">Quit to Library</a>
+        </div>
+      </section>
+    </main>
+
+    <div class="vector-touch" aria-label="Touch controls">
+      <div class="touch-group">
+        <button class="touch-btn" data-input="left">◀</button><button class="touch-btn" data-input="right">▶</button>
+      </div>
+      <div class="touch-group">
+        <button class="touch-btn" data-input="jump">JUMP</button><button class="touch-btn fire" data-input="fire">FIRE</button><button class="touch-btn" data-input="dash">DASH</button>
+      </div>
+    </div>
+    <section class="vector-controls">
+      <div><strong class="cyan">Pilot 1:</strong> A/D move · W jump · S/X aim · F fire · Q switch · Shift dash</div>
+      <div><strong class="coral">Pilot 2:</strong> ←/→ move · ↑ jump · ↓/. aim · Enter fire · / switch · Right Shift dash</div>
+    </section>
+  </div>
+  <script src="vectorfall.js"></script>
+</body>
+</html>

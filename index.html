@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d1a">
+  <title>Arcade Nebula — Multiplayer Game Library</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .library { width: min(980px, 100%); margin: auto; }
+    .library-head { padding: 34px 12px 20px; text-align: center; }
+    .library-head h2 { margin: 0; font-size: clamp(34px, 6vw, 58px); letter-spacing: .08em; }
+    .library-head p { max-width: 560px; margin: 12px auto 0; color: var(--muted); line-height: 1.6; }
+    .game-library { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .game-tile {
+      min-height: 300px; position: relative; overflow: hidden; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 22px; border: 1px solid #33466e; border-radius: 20px;
+      color: var(--text); text-decoration: none; background: linear-gradient(145deg, #15274a, #101831);
+      box-shadow: 0 18px 45px rgba(0,0,0,.3); transition: transform .18s ease, border-color .18s ease;
+    }
+    .game-tile:hover { transform: translateY(-5px); border-color: var(--cyan); }
+    .game-tile::before { content: ""; position: absolute; inset: 0 0 35% 0; opacity: .85; pointer-events: none; }
+    .game-tile.duel::before { background: radial-gradient(ellipse at 30% 60%, rgba(34,211,238,.5), transparent 28%), radial-gradient(ellipse at 75% 50%, rgba(251,113,133,.45), transparent 26%), linear-gradient(180deg, transparent, #15274a); }
+    .game-tile.vectorfall::before { background: radial-gradient(circle at 50% 43%, rgba(192,132,252,.5) 0 5%, transparent 6%), radial-gradient(circle at 35% 55%, rgba(34,211,238,.5) 0 3%, transparent 4%), radial-gradient(circle at 68% 32%, rgba(251,191,36,.5) 0 4%, transparent 5%), linear-gradient(160deg, #242051, #15274a); }
+    .game-tile.starfall::before { background: radial-gradient(circle at 28% 40%, rgba(34,211,238,.55) 0 3%, transparent 4%), radial-gradient(circle at 60% 30%, rgba(192,132,252,.65) 0 5%, transparent 6%), radial-gradient(circle at 76% 58%, rgba(251,113,133,.55) 0 4%, transparent 5%), linear-gradient(145deg,#20183d,#15274a); }
+    .tile-top { position: absolute; top: 18px; left: 18px; z-index: 1; padding: 6px 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; color: #dbeafe; background: rgba(8,12,26,.5); font-size: 10px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .tile-content { position: relative; z-index: 1; }
+    .tile-content h3 { margin: 0 0 8px; font-size: 25px; }
+    .tile-content p { min-height: 42px; margin: 0 0 16px; color: #bac8e6; line-height: 1.5; font-size: 13px; }
+    .tile-cta { display: inline-block; padding: 9px 13px; border-radius: 9px; color: #07101d; background: var(--cyan); font-size: 12px; font-weight: 950; }
+    .library-foot { padding: 20px 0; text-align: center; color: var(--muted); font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">AN</div>
+        <div><h1>Arcade Nebula</h1><p>A tiny library of co-op-ready arcade games</p></div>
+      </div>
+      <span class="status-pill">PLAY TOGETHER</span>
+    </header>
+
+    <main class="library">
+      <header class="library-head">
+        <h2>CHOOSE YOUR GAME</h2>
+        <p>Three distinct arenas, one shared arcade. Pick a game below; each has its own controls, levels, and multiplayer session.</p>
+      </header>
+      <section class="game-library" aria-label="Game library">
+        <a class="game-tile duel" href="sky-duel.html">
+          <span class="tile-top">Versus · Platform Shooter</span>
+          <div class="tile-content">
+            <h3>Sky Duel</h3>
+            <p>Hop between floating arenas, collect temporary gear, and challenge a bot or another player.</p>
+            <span class="tile-cta">OPEN SKY DUEL →</span>
+          </div>
+        </a>
+        <a class="game-tile vectorfall" href="vectorfall.html">
+          <span class="tile-top">Co-op · Physics Shooter</span>
+          <div class="tile-content">
+            <h3>Vectorfall</h3>
+            <p>Team up against escalating enemy waves. Bounce, blast, build upgrades, and take on original bosses.</p>
+            <span class="tile-cta">OPEN VECTORFALL →</span>
+          </div>
+        </a>
+        <a class="game-tile starfall" href="starfall.html">
+          <span class="tile-top">Co-op · Top-down Roguelite</span>
+          <div class="tile-content">
+            <h3>Starfall Squad</h3>
+            <p>Move, dodge, and auto-fire through shifting rooms. Level up together with up to five friends.</p>
+            <span class="tile-cta">OPEN STARFALL SQUAD →</span>
+          </div>
+        </a>
+      </section>
+      <footer class="library-foot">More games can be added here without folding them into each other's rules or progression.</footer>
+    </main>
+  </div>
+</body>
+</html>
